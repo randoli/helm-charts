@@ -18,8 +18,10 @@ global:
     # migrations create the schemas and grant the other roles access.
     # PostgreSQL 16+ is required.
     external:
+      # @schema type: [boolean, string]; enum: [true, false, "true"]
       enabled: false
       host: ""
+      # @schema type: [integer, string]; pattern: ^[0-9]+$
       port: 5432
       database: randoli
       # libpq sslmode: disable, require, verify-ca, verify-full
@@ -30,6 +32,7 @@ global:
     image:
       registry: docker.io
       repository: randoli/network-cost-metrics
+      # @schema type: [string, integer]
       tag: "1.0.1"
       pullPolicy: Always
     metricGenerationInterval: 2m
@@ -50,6 +53,7 @@ global:
     # Set to true when installing on OpenShift. Effects: the agent and
     # randoli-db pods omit the explicit UID/fsGroup so the SCC assigns them
     # from the namespace's ranges.
+    # @schema type: [boolean, string]; enum: [true, false, "true"]
     enabled: false
 
   # Standard location for the host-metrics provider; overrides
@@ -77,6 +81,7 @@ global:
   # global Prometheus config
   prometheus:
     # Prometheus will not be automatically installed when this flag is false.
+    # @schema type: [boolean, string]; enum: [true, false, "true"]
     install: true
 
     # Configure a custom/managed Prometheus instance
@@ -85,6 +90,7 @@ global:
     usernameKey: ""
     passwordKey: ""
     bearerTokenKey: token
+    # @schema type: [boolean, string]; enum: [true, false, "true", "false"]
     tlsInsecureSkipVerify: true
     tlsCertConfigmapName: ""
     tlsCertConfigmapKey: ""
@@ -92,10 +98,12 @@ global:
   # VictoriaMetrics (vmsingle) as the metrics backend instead of Prometheus.
   # Mutually exclusive with prometheus.install (validated at render time).
   victoriaMetrics:
+    # @schema type: [boolean, string]; enum: [true, false, "true"]
     install: false
     # Set true when global.prometheus.url points at an EXTERNAL VictoriaMetrics:
     # the OTel Collector then exports OTLP to /opentelemetry instead of the
     # Prometheus-only /api/v1/otlp path.
+    # @schema type: [boolean, string]; enum: [true, false, "true"]
     external: false
 
   # Alert manager config
@@ -130,9 +138,13 @@ global:
 # Feature toggles. Enable a tag to install the subcharts associated
 # ============================================================================
 tags:
+  # @schema type: [boolean, string]; enum: [true, false, "true"]
   observability: true
+  # @schema type: [boolean, string]; enum: [true, false, "true"]
   costManagement: false
+  # @schema type: [boolean, string]; enum: [true, false, "true"]
   security: false
+  # @schema type: [boolean, string]; enum: [true, false, "true"]
   sreAgent: false
 
 # ============================================================================
@@ -142,6 +154,7 @@ agent:
   image:
     registry: docker.io
     repository: randoli/insights-agent
+    # @schema type: [string, integer]
     tag: ""
     digest: ""
     ## Specify a imagePullPolicy
@@ -152,10 +165,14 @@ agent:
 
   resources:
     limits:
+      # @schema type: [string, number]
       cpu: 1
+      # @schema type: [string, number]
       memory: 2Gi
     requests:
+      # @schema type: [string, number]
       cpu: 100m
+      # @schema type: [string, number]
       memory: 900Mi
 
   # Agent DB — a PostgreSQL server in its own StatefulSet/Service
@@ -166,6 +183,7 @@ agent:
     image:
       registry: docker.io
       repository: library/postgres
+      # @schema type: [string, integer]
       tag: "17.6"
       pullPolicy: IfNotPresent
     # Image (registry/repo:tag or repo@sha256:digest) of the bootstrap Job that
@@ -173,26 +191,37 @@ agent:
     bootstrapImage: docker.io/alpine/k8s@sha256:7aa52956f4bfa7e95bd9a6ee59674748033e2f192df3ccf8487086b1c390974b
     # Data volume (volumeClaimTemplate data-randoli-db-0)
     storage:
+      # @schema type: [string, number]
       pvSize: 10Gi
       # Empty falls back to agent.storageClassName, then the cluster default.
       # @schema type: [string, null]
       storageClassName:
     resources:
       limits:
+        # @schema type: [string, number]
         cpu: 1
+        # @schema type: [string, number]
         memory: 2Gi
       requests:
+        # @schema type: [string, number]
         cpu: 100m
+        # @schema type: [string, number]
         memory: 600Mi
     # Server settings, passed as `postgres -c key=value`. Size sharedBuffers
     # to ~25% and effectiveCacheSize to ~50-75% of the memory limit.
     postgres:
+      # @schema type: [integer, string]; pattern: ^[0-9]+$
       maxConnections: 200
+      # @schema type: [string, integer]
       sharedBuffers: 512MB
+      # @schema type: [string, integer]
       effectiveCacheSize: 1GB
+      # @schema type: [string, integer]
       workMem: 8MB
+      # @schema type: [string, integer]
       maintenanceWorkMem: 128MB
       # Size of the memory-backed /dev/shm (parallel query workers)
+      # @schema type: [string, number]
       shmSize: 256Mi
       # Additional server settings, e.g. {log_min_duration_statement: 1000}
       extraConfig: {}
@@ -216,6 +245,7 @@ agent:
     # - JVM heap memory spike
     # - Golang heap memory usage spike
     defaultsQueries:
+      # @schema type: [boolean, string]; enum: [true, false, "true", "false"]
       enabled: true
     customQueries:
       # Path for user defined queries, queries should be in YAML format
@@ -223,17 +253,21 @@ agent:
 
   tektonPipeline:
     # Identifying tekton pipeline resource
+    # @schema type: [boolean, string]; enum: [true, false, "true"]
     enabled: false
 
   serviceAccount:
+    # @schema type: [boolean, string]; enum: [true, false, "true"]
     create: true
     # If not set and create is true, a name is generated using the fullname template
     # name: ""
+    # @schema type: [boolean, string]; enum: [true, false, "true", "false"]
     automountServiceAccountToken: true
     annotations: {}
     labels: {}
 
   securityContext:
+    # @schema type: [integer, string]; pattern: ^[0-9]+$
     fsGroup: 1001
 
   # StorageClass for the agent DB's data volume (randoli-db StatefulSet),
@@ -274,6 +308,7 @@ tproxy:
   image:
     registry: docker.io
     repository: randoli/telemetry-proxy
+    # @schema type: [string, integer]
     tag: "1.8.0"
     pullPolicy: Always
 
@@ -305,11 +340,13 @@ tproxy:
 
   # OTel instrumentation for the proxy. When enabled, the proxy exports traces/metrics to the OTel Collector.
   otelInstrumentation:
+    # @schema type: [boolean, string]; enum: [true, false, "true"]
     enabled: true
     # -- OTLP gRPC endpoint override. Empty falls back to the in-cluster
     # randoli-otel-collector service.
     otlpEndpoint: ""
     # -- Trace sampling ratio, 0.0 - 1.0 (exported as OTEL_TRACE_SAMPLE_RATIO)
+    # @schema type: [string, number]
     traceSampleRatio: "1.0"
 
   # -- Toleration labels (falls back to global.tolerations)
@@ -336,6 +373,7 @@ otelCollector:
   image:
     registry: docker.io
     repository: randoli/otelcol
+    # @schema type: [string, integer]
     tag: "1.3.2"
   # -- Auto-instrumentation images used by the Instrumentation CR (registry/repo:tag)
   instrumentationImages:
@@ -357,6 +395,7 @@ otelCollector:
   annotations: {}
 
   # OTLP receiver gRPC max receive message size in MiB. Defaults to 4MiB if not specified.
+  # @schema type: [integer, string]; pattern: ^[0-9]+$
   grpcMaxRecvMsgSizeMiB: 4
 
 # ============================================================================
@@ -366,6 +405,7 @@ otelCollector:
 # Any sre-agent chart value can be overridden under this key.
 # The subchart also inherits global.tolerations / global.nodeSelector.
 # ============================================================================
+# @schema skipProperties: true
 sreAgent:
   analysis:
     # -- Namespaces the SRE agent may analyze (comma-separated). Required when enabled.
@@ -451,10 +491,13 @@ sreAgent:
 observability:
   otel:
     operator:
+      # @schema type: [boolean, string]; enum: [true, false, "true"]
       enabled: true
+    # @schema type: [boolean, string]; enum: [true, false, "true"]
     applyTargetAllocator: true
 
   logs:
+    # @schema type: [boolean, string]; enum: [true, false, "true"]
     applyVectorPipeline: true
     # Namespace allow/deny lists for the Vector kubernetes_logs source. Both
     # are applied at the source via the Kubernetes API field selector, so
@@ -469,12 +512,14 @@ observability:
     # Enable support for multiline log entries, such as stack traces, panics, and similar errors.
     # Disable if multiline log processing is not required and the standard log pipeline is preferred.
     multilineLogs:
+      # @schema type: [boolean, string]; enum: [true, false, "true"]
       enabled: true
 
     # Enable Randoli custom tags to include additional context from multiline log entries,
     # such as stack trace and panic details. Requires multilineLogs to be enabled.
     # Disable if Randoli custom tags are not required.
     randoliTags:
+      # @schema type: [boolean, string]; enum: [true, false, "true"]
       enabled: true
 
     proxyCORS: "*"
@@ -490,10 +535,12 @@ observability:
     # vectorOperator.vector-operator.vector.agent.volumes (co-located with
     # the rest of the agent's volume/runtime config).
     diskBuffer:
+      # @schema type: [boolean, string]; enum: [true, false, "true"]
       enabled: false
       # Vector buffer.max_size — integer byte count, passed through to Vector
       # see https://vector.dev/docs/reference/configuration/sinks/loki/#buffer
       # Default: 4 GiB.
+      # @schema type: [integer, string]; pattern: ^[0-9]+$
       bufferSize: 4294967296
       # Behaviour when the buffer fills: "drop_newest" (drop incoming events
       # to keep the pipeline flowing) or "block" (apply back-pressure upstream
@@ -520,28 +567,35 @@ observability:
       writeUrl: ""
       readUrl: ""
     analyzers:
+      # @schema type: [boolean, string]; enum: [true, false, "true"]
       enabled: true
 
   vector:
+    # @schema type: [boolean, string]; enum: [true, false, "true"]
     enabled: true
 
   tracing:
+    # @schema type: [boolean, string]; enum: [true, false, "true"]
     enabled: true
 
   # Tempo deployment mode. The two flags are mutually exclusive — exactly one should be true.
   # The default configures single-binary Tempo
   tempo:
     singleBinary:
+      # @schema type: [boolean, string]; enum: [true, false, "true"]
       enabled: true
     distributed:
+      # @schema type: [boolean, string]; enum: [true, false, "true"]
       enabled: false
 
   # Loki deployment mode. The two flags are mutually exclusive — exactly one should be true.
   # The default configures single-binary Loki.
   loki:
     singleBinary:
+      # @schema type: [boolean, string]; enum: [true, false, "true"]
       enabled: true
     distributed:
+      # @schema type: [boolean, string]; enum: [true, false, "true"]
       enabled: false
 
   traceConfig:
@@ -570,14 +624,18 @@ observability:
         readUrl: ""
 
   netobserv:
+    # @schema type: [boolean, string]; enum: [true, false, "true"]
     enabled: true
+    # @schema type: [boolean, string]; enum: [true, false, "true"]
     applyCRs: true
     # FlowMetric CRs in templates/randoli-network/. Each is toggled independently and
     # is only rendered when applyCRs is also true.
     flowMetrics:
       podEgressBytes:
+        # @schema type: [boolean, string]; enum: [true, false, "true"]
         enabled: false
       clusterExternalEgressBytes:
+        # @schema type: [boolean, string]; enum: [true, false, "true"]
         enabled: false
     # eBPF agent DaemonSet scheduling. Falls back to global.* when empty.
     # Plumbed into the FlowCollector CR at spec.agent.ebpf.advanced.scheduling.
@@ -594,15 +652,18 @@ observability:
     imagePullSecrets: ""
 
   sreAgent:
+    # @schema type: [boolean, string]; enum: [true, false, "true", "false"]
     enableReports: false
 
   # OTel instrumentation for the agent. When enabled, the agent exports traces/metrics to the OTel Collector.
   agentInstrumentation:
+    # @schema type: [boolean, string]; enum: [true, false, "true"]
     enabled: true
     # -- OTLP gRPC endpoint override. Empty falls back to the in-cluster
     # randoli-otel-collector service.
     otlpEndpoint: ""
     # -- Trace sampling ratio, 0.0 - 1.0 (exported as OTEL_TRACE_SAMPLE_RATIO)
+    # @schema type: [string, number]
     traceSampleRatio: "1.0"
 
   hostMetrics:
@@ -636,6 +697,7 @@ observability:
 # ============================================================================
 # Cost management stack.
 # ============================================================================
+# @schema skipProperties: true
 costManagement:
   vpaOperator:
     enabled: true
@@ -660,6 +722,7 @@ costManagement:
 # ============================================================================
 # Subchart config — values are propagated to each subchart's wrapper.
 # ============================================================================
+# @schema skipProperties: true
 loki:
   loki:
     deploymentMode: SingleBinary
@@ -738,6 +801,7 @@ loki:
 # object storage (S3 / GCS / Azure), or set lokiDistributed.loki.minio.enabled=true
 # to bring back the bundled MinIO for a self-contained demo install.
 # See the README "Loki deployment mode" section.
+# @schema skipProperties: true
 lokiDistributed:
   loki:
     # Storage & retention config (see README "Storage and retention")
@@ -759,6 +823,7 @@ lokiDistributed:
             size: 50Gi
             storageClass: null
 
+# @schema skipProperties: true
 network:
   # TLS configuration — one of the two modes must be set when netobserv is enabled.
   # See charts/network/README.md for full instructions.
@@ -775,6 +840,7 @@ network:
     generateJob:
       enabled: true # set to true to use Mode B
 
+# @schema skipProperties: true
 opentelemetry-operator:
   opentelemetry-operator:
     admissionWebhooks:
@@ -787,6 +853,7 @@ opentelemetry-operator:
               - kube-node-lease
               - kube-public
 
+# @schema skipProperties: true
 prometheus:
   prometheus:
     # Set to false when using any host-metrics provider other than
@@ -838,6 +905,7 @@ prometheus:
             - postgresql.database.name
             - k8s.node.name
 
+# @schema skipProperties: true
 securityScans:
   kubescape-operator:
     # Must match the Helm install namespace (-n flag).
@@ -851,6 +919,7 @@ securityScans:
       mtls:
         enabled: false
 
+# @schema skipProperties: true
 tempo:
   tempo:
     # Storage & retention config (see README "Storage and retention")
@@ -872,6 +941,7 @@ tempo:
 # when observability.tempo.distributed.enabled=true. For production, switch
 # storage.trace.backend to object storage (s3 / gcs / azure) — see the README
 # "Tempo deployment mode" section.
+# @schema skipProperties: true
 tempoDistributed:
   tempo-distributed:
     # Storage & retention config (see README "Storage and retention")
@@ -901,6 +971,7 @@ tempoDistributed:
     minio:
       enabled: false
 
+# @schema skipProperties: true
 vectorOperator:
   vector-operator:
     # Operator Deployment scheduling.
@@ -944,6 +1015,7 @@ vectorOperator:
         #             requests:
         #               storage: 5Gi
 
+# @schema skipProperties: true
 vpa:
   recommender:
     minCpuMillicores: 25

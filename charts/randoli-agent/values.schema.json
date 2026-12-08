@@ -26,7 +26,16 @@
               "type": "object",
               "properties": {
                 "enabled": {
-                  "type": "boolean"
+                  "type": [
+                    "boolean",
+                    "string"
+                  ],
+                  "enum": [
+                    true,
+                    false,
+                    "true",
+                    "false"
+                  ]
                 }
               }
             }
@@ -57,7 +66,10 @@
                   "type": "string"
                 },
                 "tag": {
-                  "type": "string"
+                  "type": [
+                    "string",
+                    "integer"
+                  ]
                 }
               }
             },
@@ -71,25 +83,44 @@
               "type": "object",
               "properties": {
                 "effectiveCacheSize": {
-                  "type": "string"
+                  "type": [
+                    "string",
+                    "integer"
+                  ]
                 },
                 "extraConfig": {
                   "type": "object"
                 },
                 "maintenanceWorkMem": {
-                  "type": "string"
+                  "type": [
+                    "string",
+                    "integer"
+                  ]
                 },
                 "maxConnections": {
-                  "type": "integer"
+                  "type": [
+                    "integer",
+                    "string"
+                  ],
+                  "pattern": "^[0-9]+$"
                 },
                 "sharedBuffers": {
-                  "type": "string"
+                  "type": [
+                    "string",
+                    "integer"
+                  ]
                 },
                 "shmSize": {
-                  "type": "string"
+                  "type": [
+                    "string",
+                    "number"
+                  ]
                 },
                 "workMem": {
-                  "type": "string"
+                  "type": [
+                    "string",
+                    "integer"
+                  ]
                 }
               }
             },
@@ -100,10 +131,16 @@
                   "type": "object",
                   "properties": {
                     "cpu": {
-                      "type": "integer"
+                      "type": [
+                        "string",
+                        "number"
+                      ]
                     },
                     "memory": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "number"
+                      ]
                     }
                   }
                 },
@@ -111,10 +148,16 @@
                   "type": "object",
                   "properties": {
                     "cpu": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "number"
+                      ]
                     },
                     "memory": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "number"
+                      ]
                     }
                   }
                 }
@@ -124,7 +167,10 @@
               "type": "object",
               "properties": {
                 "pvSize": {
-                  "type": "string"
+                  "type": [
+                    "string",
+                    "number"
+                  ]
                 },
                 "storageClassName": {
                   "type": [
@@ -167,7 +213,10 @@
               "type": "string"
             },
             "tag": {
-              "type": "string"
+              "type": [
+                "string",
+                "integer"
+              ]
             }
           }
         },
@@ -184,10 +233,16 @@
               "type": "object",
               "properties": {
                 "cpu": {
-                  "type": "integer"
+                  "type": [
+                    "string",
+                    "number"
+                  ]
                 },
                 "memory": {
-                  "type": "string"
+                  "type": [
+                    "string",
+                    "number"
+                  ]
                 }
               }
             },
@@ -195,10 +250,16 @@
               "type": "object",
               "properties": {
                 "cpu": {
-                  "type": "string"
+                  "type": [
+                    "string",
+                    "number"
+                  ]
                 },
                 "memory": {
-                  "type": "string"
+                  "type": [
+                    "string",
+                    "number"
+                  ]
                 }
               }
             }
@@ -208,7 +269,11 @@
           "type": "object",
           "properties": {
             "fsGroup": {
-              "type": "integer"
+              "type": [
+                "integer",
+                "string"
+              ],
+              "pattern": "^[0-9]+$"
             }
           }
         },
@@ -219,10 +284,27 @@
               "type": "object"
             },
             "automountServiceAccountToken": {
-              "type": "boolean"
+              "type": [
+                "boolean",
+                "string"
+              ],
+              "enum": [
+                true,
+                false,
+                "true",
+                "false"
+              ]
             },
             "create": {
-              "type": "boolean"
+              "type": [
+                "boolean",
+                "string"
+              ],
+              "enum": [
+                true,
+                false,
+                "true"
+              ]
             },
             "labels": {
               "type": "object"
@@ -239,7 +321,15 @@
           "type": "object",
           "properties": {
             "enabled": {
-              "type": "boolean"
+              "type": [
+                "boolean",
+                "string"
+              ],
+              "enum": [
+                true,
+                false,
+                "true"
+              ]
             }
           }
         },
@@ -252,81 +342,7 @@
       }
     },
     "costManagement": {
-      "type": "object",
-      "properties": {
-        "opencost": {
-          "type": "object",
-          "properties": {
-            "extraVolumes": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "properties": {
-                  "configMap": {
-                    "type": "object",
-                    "properties": {
-                      "name": {
-                        "type": "string"
-                      }
-                    }
-                  },
-                  "name": {
-                    "type": "string"
-                  }
-                }
-              }
-            },
-            "opencost": {
-              "type": "object",
-              "properties": {
-                "exporter": {
-                  "type": "object",
-                  "properties": {
-                    "extraVolumeMounts": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "mountPath": {
-                            "type": "string"
-                          },
-                          "name": {
-                            "type": "string"
-                          }
-                        }
-                      }
-                    }
-                  }
-                },
-                "metrics": {
-                  "type": "object",
-                  "properties": {
-                    "kubeStateMetrics": {
-                      "type": "object",
-                      "properties": {
-                        "emitKsmV1Metrics": {
-                          "type": "string"
-                        },
-                        "emitKsmV1MetricsOnly": {
-                          "type": "string"
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "vpaOperator": {
-          "type": "object",
-          "properties": {
-            "enabled": {
-              "type": "boolean"
-            }
-          }
-        }
-      }
+      "type": "object"
     },
     "global": {
       "type": "object",
@@ -369,7 +385,15 @@
                   "type": "string"
                 },
                 "enabled": {
-                  "type": "boolean"
+                  "type": [
+                    "boolean",
+                    "string"
+                  ],
+                  "enum": [
+                    true,
+                    false,
+                    "true"
+                  ]
                 },
                 "existingSecret": {
                   "type": "string"
@@ -378,7 +402,11 @@
                   "type": "string"
                 },
                 "port": {
-                  "type": "integer"
+                  "type": [
+                    "integer",
+                    "string"
+                  ],
+                  "pattern": "^[0-9]+$"
                 },
                 "sslmode": {
                   "type": "string"
@@ -420,7 +448,10 @@
                   "type": "string"
                 },
                 "tag": {
-                  "type": "string"
+                  "type": [
+                    "string",
+                    "integer"
+                  ]
                 }
               }
             },
@@ -462,7 +493,15 @@
           "type": "object",
           "properties": {
             "enabled": {
-              "type": "boolean"
+              "type": [
+                "boolean",
+                "string"
+              ],
+              "enum": [
+                true,
+                false,
+                "true"
+              ]
             }
           }
         },
@@ -473,7 +512,15 @@
               "type": "string"
             },
             "install": {
-              "type": "boolean"
+              "type": [
+                "boolean",
+                "string"
+              ],
+              "enum": [
+                true,
+                false,
+                "true"
+              ]
             },
             "passwordKey": {
               "type": "string"
@@ -488,7 +535,16 @@
               "type": "string"
             },
             "tlsInsecureSkipVerify": {
-              "type": "boolean"
+              "type": [
+                "boolean",
+                "string"
+              ],
+              "enum": [
+                true,
+                false,
+                "true",
+                "false"
+              ]
             },
             "url": {
               "type": "string"
@@ -516,303 +572,39 @@
           "type": "object",
           "properties": {
             "external": {
-              "type": "boolean"
+              "type": [
+                "boolean",
+                "string"
+              ],
+              "enum": [
+                true,
+                false,
+                "true"
+              ]
             },
             "install": {
-              "type": "boolean"
+              "type": [
+                "boolean",
+                "string"
+              ],
+              "enum": [
+                true,
+                false,
+                "true"
+              ]
             }
           }
         }
       }
     },
     "loki": {
-      "type": "object",
-      "properties": {
-        "loki": {
-          "type": "object",
-          "properties": {
-            "chunksCache": {
-              "type": "object",
-              "properties": {
-                "enabled": {
-                  "type": "boolean"
-                }
-              }
-            },
-            "deploymentMode": {
-              "type": "string"
-            },
-            "gateway": {
-              "type": "object",
-              "properties": {
-                "enabled": {
-                  "type": "boolean"
-                }
-              }
-            },
-            "loki": {
-              "type": "object",
-              "properties": {
-                "auth_enabled": {
-                  "type": "boolean"
-                },
-                "commonConfig": {
-                  "type": "object",
-                  "properties": {
-                    "replication_factor": {
-                      "type": "integer"
-                    }
-                  }
-                },
-                "compactor": {
-                  "type": "object",
-                  "properties": {
-                    "delete_request_store": {
-                      "type": "string"
-                    },
-                    "retention_enabled": {
-                      "type": "boolean"
-                    },
-                    "working_directory": {
-                      "type": "string"
-                    }
-                  }
-                },
-                "limits_config": {
-                  "type": "object",
-                  "properties": {
-                    "retention_period": {
-                      "type": "string"
-                    }
-                  }
-                },
-                "schemaConfig": {
-                  "type": "object",
-                  "properties": {
-                    "configs": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "from": {
-                            "type": "string"
-                          },
-                          "index": {
-                            "type": "object",
-                            "properties": {
-                              "period": {
-                                "type": "string"
-                              },
-                              "prefix": {
-                                "type": "string"
-                              }
-                            }
-                          },
-                          "object_store": {
-                            "type": "string"
-                          },
-                          "schema": {
-                            "type": "string"
-                          },
-                          "store": {
-                            "type": "string"
-                          }
-                        }
-                      }
-                    }
-                  }
-                },
-                "storage": {
-                  "type": "object",
-                  "properties": {
-                    "type": {
-                      "type": "string"
-                    }
-                  }
-                }
-              }
-            },
-            "lokiCanary": {
-              "type": "object",
-              "properties": {
-                "enabled": {
-                  "type": "boolean"
-                }
-              }
-            },
-            "resultsCache": {
-              "type": "object",
-              "properties": {
-                "enabled": {
-                  "type": "boolean"
-                }
-              }
-            },
-            "singleBinary": {
-              "type": "object",
-              "properties": {
-                "extraEnv": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "properties": {
-                      "name": {
-                        "type": "string"
-                      },
-                      "value": {
-                        "type": "string"
-                      }
-                    }
-                  }
-                },
-                "nodeSelector": {
-                  "type": "object"
-                },
-                "persistence": {
-                  "type": "object",
-                  "properties": {
-                    "size": {
-                      "type": "string"
-                    },
-                    "storageClass": {
-                      "type": "string"
-                    }
-                  }
-                },
-                "replicas": {
-                  "type": "integer"
-                },
-                "resources": {
-                  "type": "object",
-                  "properties": {
-                    "limits": {
-                      "type": "object",
-                      "properties": {
-                        "cpu": {
-                          "type": "integer"
-                        },
-                        "memory": {
-                          "type": "string"
-                        }
-                      }
-                    },
-                    "requests": {
-                      "type": "object",
-                      "properties": {
-                        "cpu": {
-                          "type": "number"
-                        },
-                        "memory": {
-                          "type": "string"
-                        }
-                      }
-                    }
-                  }
-                },
-                "tolerations": {
-                  "type": "array"
-                }
-              }
-            },
-            "test": {
-              "type": "object",
-              "properties": {
-                "enabled": {
-                  "type": "boolean"
-                }
-              }
-            }
-          }
-        }
-      }
+      "type": "object"
     },
     "lokiDistributed": {
-      "type": "object",
-      "properties": {
-        "loki": {
-          "type": "object",
-          "properties": {
-            "ingester": {
-              "type": "object",
-              "properties": {
-                "persistence": {
-                  "type": "object",
-                  "properties": {
-                    "claims": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "accessModes": {
-                            "type": "array",
-                            "items": {
-                              "type": "string"
-                            }
-                          },
-                          "name": {
-                            "type": "string"
-                          },
-                          "size": {
-                            "type": "string"
-                          },
-                          "storageClass": {
-                            "type": "null"
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            "loki": {
-              "type": "object",
-              "properties": {
-                "limits_config": {
-                  "type": "object",
-                  "properties": {
-                    "retention_period": {
-                      "type": "string"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
+      "type": "object"
     },
     "network": {
-      "type": "object",
-      "properties": {
-        "tls": {
-          "type": "object",
-          "properties": {
-            "existingSecret": {
-              "type": "object",
-              "properties": {
-                "certKey": {
-                  "type": "string"
-                },
-                "keyKey": {
-                  "type": "string"
-                },
-                "name": {
-                  "type": "string"
-                }
-              }
-            },
-            "generateJob": {
-              "type": "object",
-              "properties": {
-                "enabled": {
-                  "type": "boolean"
-                }
-              }
-            }
-          }
-        }
-      }
+      "type": "object"
     },
     "observability": {
       "type": "object",
@@ -821,13 +613,24 @@
           "type": "object",
           "properties": {
             "enabled": {
-              "type": "boolean"
+              "type": [
+                "boolean",
+                "string"
+              ],
+              "enum": [
+                true,
+                false,
+                "true"
+              ]
             },
             "otlpEndpoint": {
               "type": "string"
             },
             "traceSampleRatio": {
-              "type": "string"
+              "type": [
+                "string",
+                "number"
+              ]
             }
           }
         },
@@ -866,21 +669,49 @@
               "type": "object",
               "properties": {
                 "enabled": {
-                  "type": "boolean"
+                  "type": [
+                    "boolean",
+                    "string"
+                  ],
+                  "enum": [
+                    true,
+                    false,
+                    "true"
+                  ]
                 }
               }
             },
             "applyVectorPipeline": {
-              "type": "boolean"
+              "type": [
+                "boolean",
+                "string"
+              ],
+              "enum": [
+                true,
+                false,
+                "true"
+              ]
             },
             "diskBuffer": {
               "type": "object",
               "properties": {
                 "bufferSize": {
-                  "type": "integer"
+                  "type": [
+                    "integer",
+                    "string"
+                  ],
+                  "pattern": "^[0-9]+$"
                 },
                 "enabled": {
-                  "type": "boolean"
+                  "type": [
+                    "boolean",
+                    "string"
+                  ],
+                  "enum": [
+                    true,
+                    false,
+                    "true"
+                  ]
                 },
                 "whenFull": {
                   "type": "string"
@@ -908,7 +739,15 @@
               "type": "object",
               "properties": {
                 "enabled": {
-                  "type": "boolean"
+                  "type": [
+                    "boolean",
+                    "string"
+                  ],
+                  "enum": [
+                    true,
+                    false,
+                    "true"
+                  ]
                 }
               }
             },
@@ -922,7 +761,15 @@
               "type": "object",
               "properties": {
                 "enabled": {
-                  "type": "boolean"
+                  "type": [
+                    "boolean",
+                    "string"
+                  ],
+                  "enum": [
+                    true,
+                    false,
+                    "true"
+                  ]
                 }
               }
             }
@@ -935,7 +782,15 @@
               "type": "object",
               "properties": {
                 "enabled": {
-                  "type": "boolean"
+                  "type": [
+                    "boolean",
+                    "string"
+                  ],
+                  "enum": [
+                    true,
+                    false,
+                    "true"
+                  ]
                 }
               }
             },
@@ -943,7 +798,15 @@
               "type": "object",
               "properties": {
                 "enabled": {
-                  "type": "boolean"
+                  "type": [
+                    "boolean",
+                    "string"
+                  ],
+                  "enum": [
+                    true,
+                    false,
+                    "true"
+                  ]
                 }
               }
             }
@@ -967,10 +830,26 @@
               }
             },
             "applyCRs": {
-              "type": "boolean"
+              "type": [
+                "boolean",
+                "string"
+              ],
+              "enum": [
+                true,
+                false,
+                "true"
+              ]
             },
             "enabled": {
-              "type": "boolean"
+              "type": [
+                "boolean",
+                "string"
+              ],
+              "enum": [
+                true,
+                false,
+                "true"
+              ]
             },
             "flowMetrics": {
               "type": "object",
@@ -979,7 +858,15 @@
                   "type": "object",
                   "properties": {
                     "enabled": {
-                      "type": "boolean"
+                      "type": [
+                        "boolean",
+                        "string"
+                      ],
+                      "enum": [
+                        true,
+                        false,
+                        "true"
+                      ]
                     }
                   }
                 },
@@ -987,7 +874,15 @@
                   "type": "object",
                   "properties": {
                     "enabled": {
-                      "type": "boolean"
+                      "type": [
+                        "boolean",
+                        "string"
+                      ],
+                      "enum": [
+                        true,
+                        false,
+                        "true"
+                      ]
                     }
                   }
                 }
@@ -999,13 +894,29 @@
           "type": "object",
           "properties": {
             "applyTargetAllocator": {
-              "type": "boolean"
+              "type": [
+                "boolean",
+                "string"
+              ],
+              "enum": [
+                true,
+                false,
+                "true"
+              ]
             },
             "operator": {
               "type": "object",
               "properties": {
                 "enabled": {
-                  "type": "boolean"
+                  "type": [
+                    "boolean",
+                    "string"
+                  ],
+                  "enum": [
+                    true,
+                    false,
+                    "true"
+                  ]
                 }
               }
             }
@@ -1029,7 +940,16 @@
           "type": "object",
           "properties": {
             "enableReports": {
-              "type": "boolean"
+              "type": [
+                "boolean",
+                "string"
+              ],
+              "enum": [
+                true,
+                false,
+                "true",
+                "false"
+              ]
             }
           }
         },
@@ -1040,7 +960,15 @@
               "type": "object",
               "properties": {
                 "enabled": {
-                  "type": "boolean"
+                  "type": [
+                    "boolean",
+                    "string"
+                  ],
+                  "enum": [
+                    true,
+                    false,
+                    "true"
+                  ]
                 }
               }
             },
@@ -1048,7 +976,15 @@
               "type": "object",
               "properties": {
                 "enabled": {
-                  "type": "boolean"
+                  "type": [
+                    "boolean",
+                    "string"
+                  ],
+                  "enum": [
+                    true,
+                    false,
+                    "true"
+                  ]
                 }
               }
             }
@@ -1082,7 +1018,15 @@
           "type": "object",
           "properties": {
             "enabled": {
-              "type": "boolean"
+              "type": [
+                "boolean",
+                "string"
+              ],
+              "enum": [
+                true,
+                false,
+                "true"
+              ]
             }
           }
         },
@@ -1090,51 +1034,22 @@
           "type": "object",
           "properties": {
             "enabled": {
-              "type": "boolean"
+              "type": [
+                "boolean",
+                "string"
+              ],
+              "enum": [
+                true,
+                false,
+                "true"
+              ]
             }
           }
         }
       }
     },
     "opentelemetry-operator": {
-      "type": "object",
-      "properties": {
-        "opentelemetry-operator": {
-          "type": "object",
-          "properties": {
-            "admissionWebhooks": {
-              "type": "object",
-              "properties": {
-                "namespaceSelector": {
-                  "type": "object",
-                  "properties": {
-                    "matchExpressions": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "key": {
-                            "type": "string"
-                          },
-                          "operator": {
-                            "type": "string"
-                          },
-                          "values": {
-                            "type": "array",
-                            "items": {
-                              "type": "string"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
+      "type": "object"
     },
     "otelCollector": {
       "type": "object",
@@ -1146,7 +1061,11 @@
           "type": "object"
         },
         "grpcMaxRecvMsgSizeMiB": {
-          "type": "integer"
+          "type": [
+            "integer",
+            "string"
+          ],
+          "pattern": "^[0-9]+$"
         },
         "image": {
           "type": "object",
@@ -1158,7 +1077,10 @@
               "type": "string"
             },
             "tag": {
-              "type": "string"
+              "type": [
+                "string",
+                "integer"
+              ]
             }
           }
         },
@@ -1194,370 +1116,68 @@
       }
     },
     "prometheus": {
-      "type": "object",
-      "properties": {
-        "prometheus": {
-          "type": "object",
-          "properties": {
-            "prometheus-node-exporter": {
-              "type": "object",
-              "properties": {
-                "enabled": {
-                  "type": "boolean"
-                }
-              }
-            },
-            "server": {
-              "type": "object",
-              "properties": {
-                "persistentVolume": {
-                  "type": "object",
-                  "properties": {
-                    "size": {
-                      "type": "string"
-                    },
-                    "storageClass": {
-                      "type": "string"
-                    }
-                  }
-                },
-                "retention": {
-                  "type": "string"
-                },
-                "retentionSize": {
-                  "type": "string"
-                }
-              }
-            },
-            "serverFiles": {
-              "type": "object",
-              "properties": {
-                "prometheus.yml": {
-                  "type": "object",
-                  "properties": {
-                    "otlp": {
-                      "type": "object",
-                      "properties": {
-                        "promote_resource_attributes": {
-                          "type": "array",
-                          "items": {
-                            "type": "string"
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
+      "type": "object"
     },
     "securityScans": {
-      "type": "object",
-      "properties": {
-        "kubescape-operator": {
-          "type": "object",
-          "properties": {
-            "capabilities": {
-              "type": "object",
-              "properties": {
-                "admissionController": {
-                  "type": "string"
-                },
-                "prometheusExporter": {
-                  "type": "string"
-                }
-              }
-            },
-            "ksNamespace": {
-              "type": "string"
-            },
-            "storage": {
-              "type": "object",
-              "properties": {
-                "mtls": {
-                  "type": "object",
-                  "properties": {
-                    "enabled": {
-                      "type": "boolean"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
+      "type": "object"
     },
     "sreAgent": {
-      "type": "object",
-      "properties": {
-        "analysis": {
-          "type": "object",
-          "properties": {
-            "dailyBudgetUsd": {
-              "type": "string"
-            },
-            "enabledNamespaces": {
-              "type": "string"
-            }
-          }
-        },
-        "controlPlane": {
-          "type": "object",
-          "properties": {
-            "urlSecretName": {
-              "type": "string"
-            }
-          }
-        },
-        "dataPlane": {
-          "type": "object",
-          "properties": {
-            "agentCallbackUrl": {
-              "type": "string"
-            },
-            "databaseSecretName": {
-              "type": "string"
-            },
-            "dbHost": {
-              "type": "string"
-            },
-            "dbName": {
-              "type": "string"
-            },
-            "dbPort": {
-              "type": "string"
-            },
-            "dbSslMode": {
-              "type": "string"
-            },
-            "opencostUrl": {
-              "type": "string"
-            }
-          }
-        },
-        "keycloak": {
-          "type": "object",
-          "properties": {
-            "certSecretName": {
-              "type": "string"
-            },
-            "secretName": {
-              "type": "string"
-            }
-          }
-        },
-        "mcpServers": {
-          "type": "object",
-          "properties": {
-            "kubernetes": {
-              "type": "object",
-              "properties": {
-                "enabled": {
-                  "type": "boolean"
-                }
-              }
-            },
-            "loki": {
-              "type": "object",
-              "properties": {
-                "enabled": {
-                  "type": "boolean"
-                }
-              }
-            },
-            "opencost": {
-              "type": "object",
-              "properties": {
-                "enabled": {
-                  "type": "boolean"
-                }
-              }
-            },
-            "prometheus": {
-              "type": "object",
-              "properties": {
-                "enabled": {
-                  "type": "boolean"
-                }
-              }
-            },
-            "tempo": {
-              "type": "object",
-              "properties": {
-                "enabled": {
-                  "type": "boolean"
-                }
-              }
-            }
-          }
-        },
-        "observability": {
-          "type": "object",
-          "properties": {
-            "lokiUrl": {
-              "type": "string"
-            },
-            "otelExporterEndpoint": {
-              "type": "string"
-            },
-            "prometheusUrl": {
-              "type": "string"
-            },
-            "tempoUrl": {
-              "type": "string"
-            },
-            "traceLoopBaseUrl": {
-              "type": "string"
-            }
-          }
-        },
-        "recommendationService": {
-          "type": "object",
-          "properties": {
-            "orgIdSecretName": {
-              "type": "string"
-            }
-          }
-        }
-      }
+      "type": "object"
     },
     "tags": {
       "type": "object",
       "properties": {
         "costManagement": {
-          "type": "boolean"
+          "type": [
+            "boolean",
+            "string"
+          ],
+          "enum": [
+            true,
+            false,
+            "true"
+          ]
         },
         "observability": {
-          "type": "boolean"
+          "type": [
+            "boolean",
+            "string"
+          ],
+          "enum": [
+            true,
+            false,
+            "true"
+          ]
         },
         "security": {
-          "type": "boolean"
+          "type": [
+            "boolean",
+            "string"
+          ],
+          "enum": [
+            true,
+            false,
+            "true"
+          ]
         },
         "sreAgent": {
-          "type": "boolean"
+          "type": [
+            "boolean",
+            "string"
+          ],
+          "enum": [
+            true,
+            false,
+            "true"
+          ]
         }
       }
     },
     "tempo": {
-      "type": "object",
-      "properties": {
-        "tempo": {
-          "type": "object",
-          "properties": {
-            "persistence": {
-              "type": "object",
-              "properties": {
-                "size": {
-                  "type": "string"
-                },
-                "storageClassName": {
-                  "type": "string"
-                }
-              }
-            },
-            "tempo": {
-              "type": "object",
-              "properties": {
-                "queryFrontend": {
-                  "type": "object",
-                  "properties": {
-                    "mcp_server": {
-                      "type": "object",
-                      "properties": {
-                        "enabled": {
-                          "type": "boolean"
-                        }
-                      }
-                    }
-                  }
-                },
-                "retention": {
-                  "type": "string"
-                }
-              }
-            }
-          }
-        }
-      }
+      "type": "object"
     },
     "tempoDistributed": {
-      "type": "object",
-      "properties": {
-        "tempo-distributed": {
-          "type": "object",
-          "properties": {
-            "compactor": {
-              "type": "object",
-              "properties": {
-                "config": {
-                  "type": "object",
-                  "properties": {
-                    "compaction": {
-                      "type": "object",
-                      "properties": {
-                        "block_retention": {
-                          "type": "string"
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            "ingester": {
-              "type": "object",
-              "properties": {
-                "persistence": {
-                  "type": "object",
-                  "properties": {
-                    "size": {
-                      "type": "string"
-                    },
-                    "storageClass": {
-                      "type": "string"
-                    }
-                  }
-                }
-              }
-            },
-            "minio": {
-              "type": "object",
-              "properties": {
-                "enabled": {
-                  "type": "boolean"
-                }
-              }
-            },
-            "tempo": {
-              "type": "object",
-              "properties": {
-                "structuredConfig": {
-                  "type": "object",
-                  "properties": {
-                    "query_frontend": {
-                      "type": "object",
-                      "properties": {
-                        "mcp_server": {
-                          "type": "object",
-                          "properties": {
-                            "enabled": {
-                              "type": "boolean"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
+      "type": "object"
     },
     "tproxy": {
       "type": "object",
@@ -1584,7 +1204,10 @@
               "type": "string"
             },
             "tag": {
-              "type": "string"
+              "type": [
+                "string",
+                "integer"
+              ]
             }
           }
         },
@@ -1604,13 +1227,24 @@
           "type": "object",
           "properties": {
             "enabled": {
-              "type": "boolean"
+              "type": [
+                "boolean",
+                "string"
+              ],
+              "enum": [
+                true,
+                false,
+                "true"
+              ]
             },
             "otlpEndpoint": {
               "type": "string"
             },
             "traceSampleRatio": {
-              "type": "string"
+              "type": [
+                "string",
+                "number"
+              ]
             }
           }
         },
@@ -1623,117 +1257,10 @@
       }
     },
     "vectorOperator": {
-      "type": "object",
-      "properties": {
-        "vector-operator": {
-          "type": "object",
-          "properties": {
-            "affinity": {
-              "type": "object"
-            },
-            "imagePullSecrets": {
-              "type": "array"
-            },
-            "nodeSelector": {
-              "type": "object"
-            },
-            "tolerations": {
-              "type": "array"
-            },
-            "vector": {
-              "type": "object",
-              "properties": {
-                "agent": {
-                  "type": "object",
-                  "properties": {
-                    "configCheck": {
-                      "type": "object",
-                      "properties": {
-                        "tolerations": {
-                          "type": "array"
-                        }
-                      }
-                    },
-                    "imagePullSecrets": {
-                      "type": "array"
-                    },
-                    "tolerations": {
-                      "type": "array"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
+      "type": "object"
     },
     "vpa": {
-      "type": "object",
-      "properties": {
-        "recommender": {
-          "type": "object",
-          "properties": {
-            "minCpuMillicores": {
-              "type": "integer"
-            },
-            "minMemoryMb": {
-              "type": "integer"
-            }
-          }
-        },
-        "vertical-pod-autoscaler": {
-          "type": "object",
-          "properties": {
-            "admissionController": {
-              "type": "object",
-              "properties": {
-                "mutatingWebhookConfiguration": {
-                  "type": "object",
-                  "properties": {
-                    "namespaceSelector": {
-                      "type": "object",
-                      "properties": {
-                        "matchExpressions": {
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "key": {
-                                "type": "string"
-                              },
-                              "operator": {
-                                "type": "string"
-                              },
-                              "values": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            "recommender": {
-              "type": "object",
-              "properties": {
-                "extraArgs": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
+      "type": "object"
     }
   }
 }
