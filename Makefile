@@ -2,7 +2,7 @@ CHART_DIR  := charts/randoli-agent
 CHART_NAME := randoli-agent
 VERSION    := $(shell awk '/^version:/ {print $$2}' $(CHART_DIR)/Chart.yaml)
 
-.PHONY: all subcharts check-deps package lint template clean help
+.PHONY: all subcharts check-deps schema check-schema package lint template clean help
 
 # Releases are published by .github/workflows/release.yaml on push to main:
 # chart-releaser-action creates a GitHub Release per tarball and updates
@@ -17,6 +17,14 @@ subcharts:
 ## check-deps: assert declared dependency versions match the vendored subcharts
 check-deps:
 	./scripts/check-subchart-versions.sh
+
+## schema: regenerate values.schema.json from values.yaml (needs `helm plugin install https://github.com/losisin/helm-values-schema-json.git --version 2.6.1`)
+schema:
+	cd $(CHART_DIR) && helm schema
+
+## check-schema: fail if values.schema.json is out of date with values.yaml
+check-schema: schema
+	git diff --exit-code -- $(CHART_DIR)/values.schema.json
 
 ## package: package randoli-agent into $(CHART_NAME)-$(VERSION).tgz
 package: subcharts check-deps

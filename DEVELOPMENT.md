@@ -10,6 +10,16 @@ To cut a release:
 2. If you touched a wrapper, run `helm dependency update charts/<name>` and `helm package charts/<name> -d charts/randoli-agent/charts/` so the bundled tarball is current.
 3. Commit and push to `main`.
 
+## values.schema.json
+
+`charts/randoli-agent/values.schema.json` is generated from `values.yaml`; never edit it by hand. After changing `values.yaml` run `make schema` and commit the result (CI fails on a stale schema). Types come from the defaults. Refine a field with a `# @schema` comment on the line above it, e.g. `# @schema enum: [a, b]`.
+
+**Any key that defaults to `null` or empty needs `# @schema type: [string, null]` (or the right type)**, otherwise the generator types it as `null` and Helm rejects real values.
+
+Install the generator once: `helm plugin install https://github.com/losisin/helm-values-schema-json.git --version 2.6.1`. Annotation syntax: https://github.com/losisin/helm-values-schema-json
+
+The schema is deliberately not strict about unknown keys, because subchart values and free-form maps (`nodeSelector`, `annotations`, ...) are valid user input. The `randoli` CLI does its own strict key check on the values it generates.
+
 ## Local dry-run
 
 ```

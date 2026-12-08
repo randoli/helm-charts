@@ -39,6 +39,14 @@ jobs:
       - name: Check subchart dependency versions
         run: ./scripts/check-subchart-versions.sh
 
+      # values.schema.json is generated from values.yaml (see .schema.yaml).
+      # A stale schema would reject valid values or accept wrong ones.
+      - name: Install helm-values-schema-json
+        run: helm plugin install https://github.com/losisin/helm-values-schema-json.git --version 2.6.1
+
+      - name: Check values.schema.json is up to date
+        run: make check-schema
+
       # Package randoli-agent
       - name: Package randoli-agent
         run: |
