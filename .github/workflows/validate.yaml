@@ -6,14 +6,25 @@ on:
   pull_request:
     paths:
       - 'charts/**'
+      - 'charts/randoli-agent/.schema.yaml'
       - 'scripts/**'
+      - 'Makefile'
       - '.github/workflows/validate.yaml'
   push:
     branches:
       - main
+      # Pre-release tags may be cut from release/X.Y.Z (validate-release.sh).
+      - 'release/**'
     paths:
       - 'charts/**'
+      - 'charts/randoli-agent/.schema.yaml'
       - 'scripts/**'
+      - 'Makefile'
+      - '.github/workflows/validate.yaml'
+
+# Read-only: this job runs third-party tooling (Helm plugins, subchart repos).
+permissions:
+  contents: read
 
 jobs:
   validate:
@@ -22,8 +33,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # Pinned: Helm 3.16+ is needed for --skip-schema-validation (schema
+      # compat test) and the schema plugin is a Helm 3 plugin. Keep in sync
+      # with release.yaml.
       - name: Install Helm
         uses: azure/setup-helm@v4
+        with:
+          version: v3.16.3
 
       - name: Build subchart dependencies
         run: ./scripts/build-subcharts.sh
@@ -36,8 +52,10 @@ jobs:
 
       # values.schema.json is generated from values.yaml (see .schema.yaml).
       # A stale schema would reject valid values or accept wrong ones.
+      # Pinned release asset, verified against the sha256 in
+      # scripts/helm-values-schema-json.sha256 before it is installed.
       - name: Install helm-values-schema-json
-        run: helm plugin install https://github.com/losisin/helm-values-schema-json.git --version 2.6.1
+        run: ./scripts/install-schema-plugin.sh
 
       - name: Check values.schema.json is up to date
         run: make check-schema

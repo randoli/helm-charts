@@ -5,13 +5,42 @@ on:
     tags:
       - '[0-9]*'
 
-permissions:
-  contents: write   # GitHub Releases + gh-pages push
-  packages: write   # GHCR push
+# Per-job permissions: only the release job gets a write token.
+permissions: {}
 
 jobs:
-  release:
+  # values.schema.json must match values.yaml. This runs third-party tooling
+  # (the helm schema plugin), so it lives in its own read-only job instead of
+  # the release job, which holds contents/packages: write. validate.yaml runs
+  # the same check on PRs and on main / release/* pushes, but nothing orders
+  # it before a tag push, so the release still gates on it here.
+  schema:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Pinned; keep in sync with the release job and validate.yaml.
+      - name: Install Helm
+        uses: azure/setup-helm@v4
+        with:
+          version: v3.16.3
+
+      # Pinned release asset, verified against scripts/helm-values-schema-json.sha256.
+      - name: Install helm-values-schema-json
+        run: ./scripts/install-schema-plugin.sh
+
+      - name: Check values.schema.json is up to date
+        run: make check-schema
+
+  release:
+    needs: schema
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # GitHub Releases + gh-pages push
+      packages: write   # GHCR push
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -27,8 +56,11 @@ jobs:
           git config user.name "$GITHUB_ACTOR"
           git config user.email "$GITHUB_ACTOR@users.noreply.github.com"
 
+      # Pinned; keep in sync with the schema job and validate.yaml.
       - name: Install Helm
         uses: azure/setup-helm@v4
+        with:
+          version: v3.16.3
 
       # Package all sub sharts
       - name: Build subchart dependencies
@@ -39,13 +71,7 @@ jobs:
       - name: Check subchart dependency versions
         run: ./scripts/check-subchart-versions.sh
 
-      # values.schema.json is generated from values.yaml (see .schema.yaml).
-      # A stale schema would reject valid values or accept wrong ones.
-      - name: Install helm-values-schema-json
-        run: helm plugin install https://github.com/losisin/helm-values-schema-json.git --version 2.6.1
-
-      - name: Check values.schema.json is up to date
-        run: make check-schema
+      # values.schema.json is checked by the read-only `schema` job above.
 
       # Package randoli-agent
       - name: Package randoli-agent
