@@ -1,0 +1,18 @@
+# Distributed Loki with a real StorageClass on the ingester claim (the
+# default is null; the old schema typed the claim's storageClass null-only).
+observability:
+  loki:
+    singleBinary:
+      enabled: false
+    distributed:
+      enabled: true
+lokiDistributed:
+  loki:
+    ingester:
+      persistence:
+        claims:
+          - name: data
+            accessModes:
+              - ReadWriteOnce
+            size: 50Gi
+            storageClass: fast-ssd

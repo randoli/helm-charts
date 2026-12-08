@@ -1,0 +1,42 @@
+# Explicit nulls: Helm drops a key overridden with null, so the chart falls
+# back to its template defaults. The schema must not reject these.
+global:
+  networkCostMetrics:
+    url: null
+  opencost:
+    url: null
+    mcpUrl: null
+  alerts:
+    slack:
+      channel: null
+      api_url: null
+  nodeSelector: null
+  tolerations: null
+  labels: null
+agent:
+  storageClassName: null
+  nodeSelector: null
+  affinity: null
+  tolerations: null
+  annotations: null
+  db:
+    storage:
+      storageClassName: null
+    postgres:
+      extraConfig: null
+tproxy:
+  nodeSelector: null
+lokiDistributed:
+  loki:
+    ingester:
+      persistence:
+        claims:
+          - name: data
+            accessModes:
+              - ReadWriteOnce
+            size: 50Gi
+            storageClass: null
+tempo:
+  tempo:
+    persistence:
+      storageClassName: null

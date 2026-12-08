@@ -1,0 +1,57 @@
+# Free-form maps and lists: arbitrary keys / item shapes are user input.
+global:
+  labels:
+    team: platform
+    cost-center: "1234"
+  annotations:
+    example.com/owner: sre
+  nodeSelector:
+    kubernetes.io/os: linux
+  tolerations:
+    - key: dedicated
+      operator: Equal
+      value: monitoring
+      effect: NoSchedule
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              - key: kubernetes.io/arch
+                operator: In
+                values: [amd64]
+  # Keys only subcharts read (not declared in values.yaml).
+  imageRegistry: registry.example.com
+  clusterDomain: cluster.example
+agent:
+  serviceAccount:
+    name: custom-sa
+    annotations:
+      eks.amazonaws.com/role-arn: arn:aws:iam::123456789012:role/x
+  extraEnv:
+    - name: FOO
+      value: bar
+    - name: FROM_SECRET
+      valueFrom:
+        secretKeyRef:
+          name: s
+          key: k
+  extraVolumes:
+    - name: extra-queries
+      configMap:
+        name: extra-queries
+  extraVolumeMounts:
+    - name: extra-queries
+      mountPath: /prometheus
+  topologySpreadConstraints:
+    - maxSkew: 1
+      topologyKey: kubernetes.io/hostname
+      whenUnsatisfiable: ScheduleAnyway
+  db:
+    postgres:
+      extraConfig:
+        log_min_duration_statement: 1000
+        log_statement: ddl
+otelCollector:
+  labels:
+    a: b

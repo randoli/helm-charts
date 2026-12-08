@@ -1,0 +1,6 @@
+# An unquoted float tag is parsed as a number and re-printed lossily
+# (17.10 renders as 17.1), so the schema rejects it: quote image tags.
+agent:
+  db:
+    image:
+      tag: 17.10

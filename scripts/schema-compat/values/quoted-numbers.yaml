@@ -1,0 +1,41 @@
+# Integers written as quoted strings, numbers written as numbers.
+agent:
+  image:
+    tag: 20240101
+  resources:
+    limits:
+      cpu: 1.5
+      memory: 2147483648
+    requests:
+      cpu: "250m"
+      memory: 1073741824
+  securityContext:
+    fsGroup: "1000"
+  db:
+    image:
+      tag: 18
+    storage:
+      pvSize: 21474836480
+    resources:
+      limits:
+        cpu: 2
+        memory: 4294967296
+      requests:
+        cpu: 0.25
+        memory: "600Mi"
+    postgres:
+      maxConnections: "300"
+      sharedBuffers: 65536
+      shmSize: 268435456
+otelCollector:
+  grpcMaxRecvMsgSizeMiB: "8"
+observability:
+  logs:
+    diskBuffer:
+      enabled: true
+      bufferSize: "1073741824"
+  agentInstrumentation:
+    traceSampleRatio: 0.25
+tproxy:
+  otelInstrumentation:
+    traceSampleRatio: 1

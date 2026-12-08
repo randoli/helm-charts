@@ -1,0 +1,6 @@
+# Config for `helm schema` (losisin/helm-values-schema-json). See `make schema`.
+input:
+  - values.yaml
+output: values.schema.json
+draft: 7
+indent: 2
