@@ -1,0 +1,8 @@
+# global.db.external.port written as a quoted string in a values file.
+global:
+  db:
+    external:
+      enabled: true
+      host: pg.example.internal
+      port: "5432"
+      existingSecret: my-pg-secret

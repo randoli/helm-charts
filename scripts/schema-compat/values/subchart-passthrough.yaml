@@ -1,0 +1,46 @@
+# Subchart values the umbrella only passes through. Types here are whatever
+# the subchart accepts (Helm validates them against the subchart's own schema
+# where it has one), never the umbrella's guess from its defaults.
+loki:
+  loki:
+    singleBinary:
+      replicas: "1"
+      resources:
+        requests:
+          cpu: 100m
+          memory: 512Mi
+      persistence:
+        size: 20Gi
+        storageClass: gp3
+prometheus:
+  prometheus:
+    server:
+      retention: 15d
+      persistentVolume:
+        size: 100Gi
+        storageClass: gp3
+      resources:
+        limits:
+          cpu: 1
+          memory: 4Gi
+tempo:
+  tempo:
+    persistence:
+      size: 20Gi
+    resources:
+      requests:
+        cpu: 200m
+vectorOperator:
+  vector-operator:
+    tolerations:
+      - operator: Exists
+vpa:
+  recommender:
+    minCpuMillicores: "50"
+    minMemoryMb: 50
+opentelemetry-operator:
+  opentelemetry-operator:
+    manager:
+      resources:
+        requests:
+          cpu: 50m

@@ -1,0 +1,91 @@
+# Schema compatibility corpus, run by scripts/test-schema-compat.sh
+# (`make test-schema-compat`, and in CI by .github/workflows/validate.yaml).
+#
+# Format:  expect | name | helm template arguments
+#   expect  pass = must render without the schema AND with it
+#           fail = the schema must reject it
+#   args    whitespace-separated, no spaces inside values; @file means
+#           scripts/schema-compat/<file>
+#
+# Add a case whenever a user reports "the schema rejects my values", and
+# whenever you tighten an annotation.
+
+# --- baseline -------------------------------------------------------------
+pass | defaults                       |
+pass | all-feature-tags               | --set tags.observability=true --set tags.costManagement=true --set tags.security=true
+pass | openshift                      | --set global.openshift.enabled=true --set prometheus.prometheus.prometheus-node-exporter.hostNetwork=false
+
+# --- resource quantities: string or number -------------------------------
+pass | agent-limits-cpu-millicores    | --set agent.resources.limits.cpu=500m
+pass | agent-limits-cpu-fraction      | --set agent.resources.limits.cpu=1.5
+pass | agent-requests-cpu-int         | --set agent.resources.requests.cpu=1
+pass | agent-requests-memory-bytes    | --set agent.resources.requests.memory=1073741824
+pass | agent-limits-memory-string     | --set-string agent.resources.limits.memory=4Gi
+pass | db-limits-cpu-millicores       | --set agent.db.resources.limits.cpu=750m
+pass | db-requests-cpu-int            | --set agent.db.resources.requests.cpu=1
+pass | db-requests-memory-bytes       | --set agent.db.resources.requests.memory=1073741824
+pass | db-pvsize-bytes                | --set agent.db.storage.pvSize=21474836480
+pass | db-shmsize-bytes               | --set agent.db.postgres.shmSize=268435456
+pass | loki-requests-cpu-millicores   | --set loki.loki.singleBinary.resources.requests.cpu=100m
+pass | loki-limits-cpu-int            | --set loki.loki.singleBinary.resources.limits.cpu=4
+pass | prometheus-server-cpu          | --set prometheus.prometheus.server.resources.requests.cpu=250m
+
+# --- integers that may arrive as strings ----------------------------------
+pass | db-port-set-string             | --set-string global.db.external.port=5432
+pass | db-port-quoted-in-file         | -f @values/external-db-quoted-port.yaml
+pass | fsgroup-set-string             | --set-string agent.securityContext.fsGroup=1000
+pass | max-connections-set-string     | --set-string agent.db.postgres.maxConnections=300
+pass | max-connections-int            | --set agent.db.postgres.maxConnections=300
+pass | buffer-size-set-string         | --set observability.logs.diskBuffer.enabled=true --set-string observability.logs.diskBuffer.bufferSize=1073741824
+pass | grpc-max-recv-set-string       | --set-string otelCollector.grpcMaxRecvMsgSizeMiB=16
+pass | pg-shared-buffers-int          | --set agent.db.postgres.sharedBuffers=65536
+pass | vpa-min-cpu-set-string         | --set-string vpa.recommender.minCpuMillicores=50
+pass | quoted-numbers-file            | -f @values/quoted-numbers.yaml
+
+# --- strings that may arrive as numbers -----------------------------------
+pass | agent-image-tag-int            | --set agent.image.tag=20240101
+pass | db-image-tag-int               | --set agent.db.image.tag=18
+pass | db-image-tag-set-float         | --set agent.db.image.tag=17.6
+pass | tproxy-image-tag-int           | --set tproxy.image.tag=2
+pass | otel-image-tag-int             | --set otelCollector.image.tag=2
+pass | ncm-image-tag-int              | --set global.networkCostMetrics.image.tag=2
+pass | trace-ratio-float              | --set observability.agentInstrumentation.traceSampleRatio=0.5 --set tproxy.otelInstrumentation.traceSampleRatio=0.1
+pass | trace-ratio-int                | --set observability.agentInstrumentation.traceSampleRatio=1
+
+# --- booleans passed as strings -------------------------------------------
+# Helm ignores a non-bool tag/condition (it warns), so the dependency stays
+# enabled; "true" therefore works, "false" does the opposite (see fail cases).
+pass | tag-cost-set-string-true       | --set-string tags.costManagement=true
+pass | openshift-set-string-true      | --set-string global.openshift.enabled=true --set prometheus.prometheus.prometheus-node-exporter.hostNetwork=false
+pass | tls-skip-verify-string-false   | --set-string global.prometheus.tlsInsecureSkipVerify=false
+pass | tekton-set-string-true         | --set-string agent.tektonPipeline.enabled=true
+
+# --- null defaults and null overrides -------------------------------------
+pass | storageclass-string            | --set agent.storageClassName=gp3 --set agent.db.storage.storageClassName=gp3
+pass | slack-and-urls-set             | --set global.alerts.slack.channel=alerts --set global.alerts.slack.api_url=https://hooks.slack.com/x --set global.opencost.url=http://oc:9003 --set global.networkCostMetrics.url=http://ncm:3001
+pass | loki-dist-claim-storageclass   | --set lokiDistributed.loki.ingester.persistence.claims[0].storageClass=fast-ssd
+pass | loki-dist-enabled-storageclass | -f @values/loki-distributed-storageclass.yaml
+pass | null-overrides-file            | -f @values/null-overrides.yaml
+pass | null-override-set              | --set agent.nodeSelector=null --set global.alerts.slack.channel=null
+
+# --- free-form maps, subchart-only globals, subchart pass-through ---------
+pass | free-form-maps-file            | -f @values/free-form-maps.yaml
+pass | nodeselector-dotted-key        | --set agent.nodeSelector.kubernetes\.io/os=linux
+pass | pull-secret-objects            | --set global.imagePullSecrets[0].name=regcred
+pass | subchart-only-globals          | --set global.imageRegistry=registry.example.com --set global.clusterDomain=cluster.example
+pass | subchart-passthrough-file      | -f @values/subchart-passthrough.yaml
+pass | sre-agent-budget-int           | --set tags.sreAgent=true --set sreAgent.analysis.enabledNamespaces=default --set sreAgent.analysis.dailyBudgetUsd=20
+
+# --- must still be rejected by the schema ---------------------------------
+fail | openshift-maybe                | --set-string global.openshift.enabled=maybe
+fail | openshift-maybe-set            | --set global.openshift.enabled=maybe
+# Renders today, but Helm ignores the non-bool tag and installs the
+# cost-management stack anyway: the opposite of what was asked.
+fail | tag-cost-set-string-false      | --set-string tags.costManagement=false
+fail | db-port-not-a-number           | --set global.db.external.port=five
+fail | fsgroup-not-a-number           | --set agent.securityContext.fsGroup=root
+fail | resources-not-a-map            | --set agent.resources=big
+fail | tolerations-not-a-list         | --set agent.tolerations=all
+fail | node-selector-not-a-map        | --set agent.nodeSelector=linux
+# Renders today, but YAML reads 17.10 as the number 17.1.
+fail | image-tag-unquoted-float       | -f @values/image-tag-float.yaml

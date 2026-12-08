@@ -60,6 +60,12 @@ jobs:
       - name: Check values.schema.json is up to date
         run: make check-schema
 
+      # The schema must accept every value the chart renders without it
+      # (corpus: scripts/schema-compat/cases.txt), and still reject the
+      # cases marked fail.
+      - name: Schema compatibility test
+        run: make test-schema-compat
+
       - name: Lint umbrella chart
         run: helm lint charts/randoli-agent
 
