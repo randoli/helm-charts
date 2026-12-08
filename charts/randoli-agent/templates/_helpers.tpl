@@ -242,17 +242,6 @@ false
 {{- end -}}
 {{- end -}}
 
-{{- define "enable.pixie.operator" -}}
-{{- $pixie := .Values.observability.pixie | default dict }}
-{{- if and (or (empty $pixie) $pixie.enabled ) .Values.tags.observability -}}
-true
-{{- else if eq (default false $pixie.enabled) true  -}}
-true
-{{- else -}}
-false
-{{- end -}}
-{{- end -}}
-
 {{- define "enable.security" -}}
 {{- $security := .Values.observability.security | default dict }}
 {{- if and (or (not (hasKey $security "enabled")) $security.enabled ) .Values.tags.security -}}

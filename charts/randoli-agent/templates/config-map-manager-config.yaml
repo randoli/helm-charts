@@ -44,7 +44,6 @@ data:
   RESOURCES_LIMITS_MEMORY: '{{ .Values.agent.resources.limits.memory }}'
   RESOURCES_REQUESTS_CPU: '{{ .Values.agent.resources.requests.cpu }}'
   RESOURCES_REQUESTS_MEMORY: '{{ .Values.agent.resources.requests.memory }}'
-  PIXIE_INSTALL: '{{ include "enable.pixie.operator" .}}'
   LOG_ANALYZERS_ENABLED: '{{ and .Values.tags.observability .Values.observability.logs.analyzers.enabled }}'
   VECTOR_INSTALL: '{{ include "enable.vector" . }}'
   VECTOR_HTTP_SINKER_URL: 'http://randoli-agent.{{ include "randoli-agent.namespace" . }}:8080/log-sink/'
