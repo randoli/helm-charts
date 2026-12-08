@@ -34,14 +34,17 @@ global:
       pullPolicy: Always
     metricGenerationInterval: 2m
     prometheusTimeout: 30s
+    # @schema type: [string, null]
     url:
   opencost:
     # -- OpenCost query API URL (port 9003). Empty = the bundled OpenCost
     # installed by the costManagement stack.
+    # @schema type: [string, null]
     url:
     # -- OpenCost MCP endpoint (port 8081) registered with the SRE agent via
     # sreAgent.dataPlane.opencostUrl. Empty = the bundled OpenCost Service's
     # mcp-server port. Set this for an external OpenCost or a custom MCP port.
+    # @schema type: [string, null]
     mcpUrl:
   openshift:
     # Set to true when installing on OpenShift. Effects: the agent and
@@ -98,7 +101,9 @@ global:
   # Alert manager config
   alerts:
     slack:
+      # @schema type: [string, null]
       channel:
+      # @schema type: [string, null]
       api_url:
 
   # Agent secrets. These can be downloaded from the Randoli App Insights platform
@@ -170,6 +175,7 @@ agent:
     storage:
       pvSize: 10Gi
       # Empty falls back to agent.storageClassName, then the cluster default.
+      # @schema type: [string, null]
       storageClassName:
     resources:
       limits:
@@ -233,6 +239,7 @@ agent:
   # StorageClass for the agent DB's data volume (randoli-db StatefulSet),
   # unless agent.db.storage.storageClassName is set. Leave empty to use the
   # cluster's default StorageClass.
+  # @schema type: [string, null]
   storageClassName:
 
   # -- Toleration labels for pod assignment (falls back to global.tolerations when empty)

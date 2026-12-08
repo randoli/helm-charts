@@ -127,7 +127,10 @@
                   "type": "string"
                 },
                 "storageClassName": {
-                  "type": "null"
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 }
               }
             },
@@ -227,7 +230,10 @@
           }
         },
         "storageClassName": {
-          "type": "null"
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "tektonPipeline": {
           "type": "object",
@@ -335,10 +341,16 @@
               "type": "object",
               "properties": {
                 "api_url": {
-                  "type": "null"
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 },
                 "channel": {
-                  "type": "null"
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 }
               }
             }
@@ -419,7 +431,10 @@
               "type": "string"
             },
             "url": {
-              "type": "null"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           }
         },
@@ -430,10 +445,16 @@
           "type": "object",
           "properties": {
             "mcpUrl": {
-              "type": "null"
+              "type": [
+                "string",
+                "null"
+              ]
             },
             "url": {
-              "type": "null"
+              "type": [
+                "string",
+                "null"
+              ]
             }
           }
         },
