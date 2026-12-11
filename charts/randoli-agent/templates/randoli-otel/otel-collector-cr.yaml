@@ -41,6 +41,11 @@ spec:
   podAnnotations:
     resource.opentelemetry.io/service.name: randoli-otel-collector
   serviceAccount: randoli-otel-collector
+  env:
+    - name: POD_NAME
+      valueFrom:
+        fieldRef:
+          fieldPath: metadata.name
   autoscaler:
     maxReplicas: 5
     minReplicas: 2
@@ -188,6 +193,12 @@ spec:
         send_batch_size: 512
         send_batch_max_size: 1024
         timeout: 5s
+      # unique series per replica, avoids counter flapping
+      attributes/collector_pod:
+        actions:
+          - key: otel_collector_pod
+            value: ${env:POD_NAME}
+            action: upsert
       k8sattributes:
         auth_type: "serviceAccount"
         passthrough: false
@@ -233,10 +244,18 @@ spec:
             - batch
           exporters: [debug, spanmetrics, llmmetrics, otlp/tempo]
         metrics:
-          receivers: [otlp, prometheus, spanmetrics, llmmetrics]
+          receivers: [otlp, prometheus]
           processors:
             - memory_limiter
             - randoli_otel_enricher
+            - batch
+          exporters: [debug, otlphttp]
+        metrics/spanmetrics:
+          receivers: [spanmetrics, llmmetrics]
+          processors:
+            - memory_limiter
+            - randoli_otel_enricher
+            - attributes/collector_pod
             - batch
           exporters: [debug, otlphttp]
         logs:
