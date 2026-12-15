@@ -41,9 +41,6 @@
             }
           }
         },
-        "consoleUrl": {
-          "type": "string"
-        },
         "db": {
           "type": "object",
           "properties": {
