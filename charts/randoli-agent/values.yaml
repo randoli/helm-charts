@@ -237,6 +237,10 @@ agent:
     # -- Extra annotations on the DB StatefulSet and its pod template (merged with global.annotations)
     annotations: {}
 
+  # CONSOLE_URL of the Randoli console the agent connects to. Override for
+  # self-hosted (platform) installs of the console.
+  consoleUrl: https://console.insights.randoli.io
+
   anomalyDetection:
     # Defaults anomaly detection list contains detections for:
     # - memory usage spikes
