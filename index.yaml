@@ -15056,6 +15056,16 @@ entries:
     version: 1.17.8
   sre-agent:
   - apiVersion: v2
+    appVersion: 0.6.0-rc.1
+    created: "2026-12-21T16:39:59.987068308Z"
+    description: 'Randoli SRE Agent for AI driven troubleshooting and root cause analysis '
+    digest: a399e682b890c6afd9d6525dde0ddd86855e714b69107672976d670da7c47d7b
+    name: sre-agent
+    type: application
+    urls:
+    - https://github.com/randoli/helm-charts-ai/releases/download/sre-agent-1.4.0-rc.2/sre-agent-1.4.0-rc.2.tgz
+    version: 1.4.0-rc.2
+  - apiVersion: v2
     appVersion: 0.5.0
     created: "2026-12-10T13:41:38.789905891Z"
     description: 'Randoli SRE Agent for AI driven troubleshooting and root cause analysis '
@@ -15575,4 +15585,4 @@ entries:
     urls:
     - https://github.com/randoli/helm-charts-ai/releases/download/sre-agent-0.3.0-rc.1/sre-agent-0.3.0-rc.1.tgz
     version: 0.3.0-rc.1
-generated: "2026-12-14T06:20:40.986426695Z"
+generated: "2026-12-21T16:39:59.987465234Z"
