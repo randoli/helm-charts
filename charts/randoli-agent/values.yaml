@@ -309,7 +309,7 @@ tproxy:
     registry: docker.io
     repository: randoli/telemetry-proxy
     # @schema type: [string, integer]
-    tag: "1.8.0"
+    tag: "1.9.0-rc.1"
     pullPolicy: Always
 
   # CORS_ALLOW_ORIGIN override. Empty (default) takes the origin from CONSOLE_URL

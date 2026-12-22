@@ -96,6 +96,7 @@ kubescape-operator:
     nodeProfileService: disable
     admissionController: disable
     httpDetection: disable
+    seccompProfileService: disable
     kubescapeOffline: enable
 
   continuousScanning:
