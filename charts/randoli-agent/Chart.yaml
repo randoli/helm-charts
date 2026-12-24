@@ -64,7 +64,7 @@ dependencies:
     tags:
       - observability
   - name: cost-management
-    version: 2.5.33
+    version: 2.5.34
     alias: costManagement
     tags:
       - costManagement
