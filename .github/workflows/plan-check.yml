@@ -1,0 +1,25 @@
+name: Plan check
+# Never add a checkout of the pull request here.
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+  issue_comment:
+    types: [created, edited, deleted]
+  issues:
+    types: [labeled, unlabeled, typed, untyped]
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+  statuses: write
+jobs:
+  plan-check:
+    if: >-
+      github.event_name != 'issue_comment' || (!github.event.issue.pull_request &&
+      (contains(github.event.comment.body, '/approve-plan') || contains(github.event.comment.body, '## Implementation plan')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: randoli/public-release-checks/plan-check@c831d42a42a3f3f9a4a59eb3bafcfde69de823b2
+        with:
+          skip-up-to: '238'
