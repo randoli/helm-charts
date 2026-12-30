@@ -1,0 +1,17 @@
+name: Config changes
+# Never add a checkout of the pull request here.
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+  pull-requests: read
+  statuses: write
+jobs:
+  config-changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: randoli/public-release-checks/config-check@c831d42a42a3f3f9a4a59eb3bafcfde69de823b2
+        with:
+          skip-up-to: '238'

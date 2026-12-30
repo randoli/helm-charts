@@ -701,6 +701,21 @@ observability:
 costManagement:
   vpaOperator:
     enabled: true
+  # Source of the CPU and memory recommendations.
+  rightsizing:
+    # vpa: the VPA operator (default).
+    # shadow: experimental, for internal testing. The VPA operator is still
+    #   used, and a daily job also saves its own results in the agent database.
+    engine: vpa
+    # When the daily job runs (shadow only).
+    schedule: "30 0 * * *"
+    resources:
+      requests:
+        cpu: 50m
+        memory: 128Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi
   # OpenCost config.
   # The documentation can be seen in the upstream Helm repository
   # https://github.com/opencost/opencost-helm-chart
