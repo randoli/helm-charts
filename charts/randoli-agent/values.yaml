@@ -707,8 +707,8 @@ costManagement:
     # shadow: experimental, for internal testing. The VPA operator is still
     #   used, and a daily job also saves its own results in the agent database.
     engine: vpa
-    # When the daily job runs (shadow only).
-    schedule: "30 0 * * *"
+    # When the daily job runs (shadow only). 01:30, as the agent reads OpenCost data at 00:30.
+    schedule: "30 1 * * *"
     resources:
       requests:
         cpu: 50m
