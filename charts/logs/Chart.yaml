@@ -1,10 +1,10 @@
 apiVersion: v2
 name: logs
-description: Randoli wrapper chart for the Vector Operator (v0.8.1)
+description: Randoli wrapper chart for the Vector Operator (v0.9.0)
 type: application
-version: 0.8.1
+version: 0.9.0
 appVersion: "v0.55.0"
 dependencies:
   - name: vector-operator
-    version: 0.8.1
+    version: 0.9.0
     repository: https://kaasops.github.io/vector-operator/helm

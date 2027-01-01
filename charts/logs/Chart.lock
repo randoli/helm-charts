@@ -1,6 +1,6 @@
 dependencies:
 - name: vector-operator
   repository: https://kaasops.github.io/vector-operator/helm
-  version: 0.8.1
-digest: sha256:a80016054b36b28cf838ed00c66e23cdf3fae841ba5cb2b72f9f4eac0748bb68
-generated: "2026-04-30T23:16:10.691123354-04:00"
+  version: 0.9.0
+digest: sha256:5aa1c38ff4a6b717447c376696993f52cdffd0da2248c21062f02eaf731931ac
+generated: "2026-12-11T14:43:44.863699503-03:00"

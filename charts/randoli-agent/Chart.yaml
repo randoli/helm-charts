@@ -59,7 +59,7 @@ dependencies:
       - security
   - name: logs
     alias: vectorOperator
-    version: 0.8.1
+    version: 0.9.0
     condition: observability.vector.enabled
     tags:
       - observability
