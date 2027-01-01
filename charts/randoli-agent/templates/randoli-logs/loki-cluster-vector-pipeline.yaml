@@ -131,12 +131,15 @@ spec:
     extract_message:
       inputs:
         - drop_fields
-      source: >
-        parsed = parse_json!(.message);
-
-        .message = parsed; 
-        # now .message contains the parsed object, and kubernetes.* fields still exist
-
+      # Parse JSON log lines into an object; keep every other line as the
+      # original string. Do not use parse_json! here: every non-JSON line
+      # becomes a runtime error that the agent logs ("Mapping failed with
+      # event"), flooding the Vector agent logs.
+      source: |
+        parsed, err = parse_json(.message)
+        if err == null && is_object(parsed) {
+          .message = parsed
+        }
       type: remap
   
     extract_service_name:

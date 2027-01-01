@@ -62,7 +62,7 @@ charts/
 │   ├── templates/configmap-disabled-metrics.yaml  # Creates randoli-cost-metrics-config ConfigMap
 │   └── templates/configmap-network-metrics.yaml   # randoli-network-cost-metrics-config (sidecar metrics URL)
 ├── security-scans/          # Wraps kubescape/kubescape-operator@1.40.5
-├── logs/                    # Wraps kaasops/vector-operator@0.0.40
+├── logs/                    # Wraps kaasops/vector-operator@0.9.0
 └── network/                 # Wraps netobserv/netobserv-operator@1.8.2
 ```
 
@@ -446,6 +446,27 @@ helm upgrade randoli randoli/randoli-agent -n randoli-agents \
 `kubectl apply` is non-destructive: it creates missing CRDs and patches changed ones without touching existing custom resources. **Never `kubectl delete` a CRD to "refresh" it** — deleting a CRD cascade-deletes every custom resource of that type.
 
 > On a brand-new cluster you can skip this step — a fresh `helm install` applies the `crds/` directory automatically.
+
+#### Vector Operator CRDs
+
+The Vector Operator CRDs (`*.observability.kaasops.io`) are not in `charts/randoli-agent/crds/`. They come from the upstream `vector-operator` subchart, so `kubectl apply -f randoli-agent/crds/` does not update them. Apply them from the upstream chart whenever the bundled `vector-operator` version changes:
+
+```
+helm pull vector-operator --repo https://kaasops.github.io/vector-operator/helm \
+  --version 0.9.0 --untar
+kubectl apply --server-side --force-conflicts -f vector-operator/crds/
+```
+
+- `--server-side` is required: three of these CRDs are larger than the 256 KiB annotation limit of client-side `kubectl apply`.
+- `--force-conflicts` takes field ownership from Helm, which created the CRDs on the first install.
+
+**Upgrading from `vector-operator` 0.8.1 (randoli-agent 2.3.x and earlier) on Kubernetes 1.36+ requires this step.** The 0.8.1 CRDs declare the pipeline hash status fields as `int32`, but the operator stores a `uint32` CRC32 hash. Kubernetes 1.36 started enforcing numeric formats in CRD schemas ([kubernetes#136582](https://github.com/kubernetes/kubernetes/pull/136582)), so the API server rejects about half of all status updates. A pipeline whose status update is rejected never gets `configCheckResult: true`, and the operator never adds it to the Vector agent config. For example, the Loki log pipeline can silently stop shipping logs. The operator logs show:
+
+```
+status: Invalid value: "": Checked value must be of type integer with format int32 in LastAppliedPipelineHash
+```
+
+Clusters on Kubernetes 1.35 or older ignore the format and are not affected until they upgrade. Validation ratcheting keeps existing out-of-range values, but the next pipeline change with a hash above 2147483647 fails. The 0.9.0 CRDs store these fields as `int64`.
 
 ### FlowCollector field-ownership conflict
 
